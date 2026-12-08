@@ -20,7 +20,7 @@ public class SecurityConfig {
                 .addFilterBefore(new RedirectAuthenticatedFilter(), UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/", "/css/**", "/js/**", "/images/**",
+                                "/", "/version", "/css/**", "/js/**", "/images/**",
                                 "/auth/register", "/auth/verify-code","/error",
                                 "/actuator/health/**", "/actuator/prometheus"
                         ).permitAll()

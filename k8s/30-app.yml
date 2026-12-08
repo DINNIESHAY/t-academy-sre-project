@@ -33,6 +33,11 @@ spec:
           containerPort: 8080
         - name: metrics
           containerPort: 8081
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
         envFrom:
         - configMapRef:
             name: app-config
@@ -71,11 +76,10 @@ metadata:
   name: app
   namespace: travel-fellows
 spec:
-  type: NodePort
+  type: ClusterIP
   ports:
   - port: 80
     targetPort: 8080
-    nodePort: 30080
   selector:
     app: travel-fellows
 ...

@@ -19,6 +19,9 @@ WORKDIR /app
 # Copy the built jar from build stage
 COPY --from=build /app/target/*.jar app.jar
 
+ARG APP_VERSION=dev
+RUN printf 'app.build.version=%s\n' "$APP_VERSION" > image-version.properties
+
 # Expose port
 EXPOSE 8080 8081
 
